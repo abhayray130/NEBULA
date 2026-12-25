@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0712"><meta name="description" content="NEBULA Wallpaper Social — discover, save and share original wallpapers."><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="nebula-icon.svg" type="image/svg+xml"><title>NEBULA — Wallpaper Social</title>
+<style>
+:root{--bg:#0b0712;--glass:rgba(255,255,255,.075);--stroke:rgba(255,255,255,.19);--purple:#b65cff;--gold:#f4cb72;--txt:#faf6ff;--muted:#b9adc8}
+*{box-sizing:border-box}body{margin:0;color:var(--txt);font-family:Inter,system-ui,Arial;background:radial-gradient(ellipse at 8% 0%,#56247a88,transparent 34%),radial-gradient(ellipse at 95% 26%,#80602c44,transparent 30%),linear-gradient(145deg,#08060e,#130b20 55%,#08070d);min-height:100vh;padding-bottom:88px}
+
+header{position:sticky;top:0;z-index:5;padding:15px 17px;display:flex;align-items:center;justify-content:space-between;background:#0b0712a8;backdrop-filter:blur(28px) saturate(180%);border-bottom:1px solid #ffffff17}
+.brand{display:flex;gap:10px;align-items:center}.logo{height:42px;width:42px;border-radius:15px;display:grid;place-items:center;font-size:22px;background:linear-gradient(135deg,#ffffff55,#a84eea55 45%,#e9bd5a66);border:1px solid #ffffff55;box-shadow:inset 0 1px 1px #fff8,0 0 25px #a64de866}.brand b{letter-spacing:2.5px}.brand small{display:block;font-size:9px;color:var(--gold);letter-spacing:2px;margin-top:2px}
+.glass{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(135deg,#ffffff18,#ffffff06 55%,#b77aff0b);border:1px solid var(--stroke);box-shadow:inset 0 1px 1px #ffffff40,inset 0 -1px 1px #ffffff0a,0 14px 35px #0005;backdrop-filter:blur(24px) saturate(190%);-webkit-backdrop-filter:blur(24px) saturate(190%)}
+.glass:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;border-radius:inherit;background:linear-gradient(135deg,rgba(255,255,255,.20),transparent 24%,transparent 72%,rgba(190,130,255,.07));opacity:.48}
+.glass:after{content:"";position:absolute;top:-55%;left:-75%;width:42%;height:210%;transform:skewX(-22deg);pointer-events:none;z-index:4;border-radius:inherit;background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,.03) 22%,rgba(255,255,255,.32) 48%,rgba(255,255,255,.10) 62%,transparent 100%);filter:blur(7px);animation:glassSweep 5.8s linear infinite;will-change:transform}
+@keyframes glassSweep{from{transform:translateX(0) skewX(-22deg);opacity:0}8%{opacity:.8}78%{opacity:.65}to{transform:translateX(430%) skewX(-22deg);opacity:0}}
+
+.logo{position:relative;overflow:hidden}.logo:after{content:'';position:absolute;inset:-40% auto -40% -70%;width:45%;transform:skewX(-24deg);background:linear-gradient(90deg,transparent,#fff9,transparent);filter:blur(3px);animation:logoGlint 4.2s linear infinite;pointer-events:none}.logo svg{width:34px;height:34px;filter:drop-shadow(0 0 7px #d7a4ff)}@keyframes logoGlint{to{left:150%}}
+.hero{box-shadow:inset 0 1px 2px #fff8,0 18px 55px #0008,0 0 35px #a855f722}
+.card{box-shadow:inset 0 1px #fff5,0 14px 32px #0008}.card img{filter:saturate(1.08)}.btn,.featuretile,.chip{transition:border-color .25s ease,box-shadow .25s ease,background-color .25s ease}.btn:active,.featuretile:active{box-shadow:inset 0 1px #fff8,0 0 22px #b65cff44}
+.featurebar{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:15px 0}
+.featuretile{padding:13px;border-radius:17px;min-height:86px;text-align:left}
+.featuretile b{display:block;font-size:12px;margin:5px 0}.featuretile small{color:var(--muted);font-size:10px}
+.palette-dots{display:flex;gap:8px;margin:15px 0}.palette-dots button{height:54px;flex:1;border:1px solid #fff8;border-radius:12px;box-shadow:inset 0 1px #fff8}
+
+button{font:inherit;color:inherit;cursor:pointer}.btn{border:1px solid #ffffff30;border-radius:14px;padding:11px 15px;background:#ffffff12;box-shadow:inset 0 1px #fff3;backdrop-filter:blur(15px)}.primary{background:linear-gradient(110deg,#a94de5dd,#6031a8dd);border-color:#d8a4ff88;box-shadow:0 0 24px #a64ee855,inset 0 1px #fff7}.gold{color:#17101c;background:linear-gradient(110deg,#ffe5a2,#d4a747);border:0;font-weight:800}
+main{max-width:1000px;margin:auto;padding:17px}.hero{border-radius:26px;padding:23px;position:relative;overflow:hidden}.hero:after{content:"✦";position:absolute;right:24px;top:14px;font-size:95px;color:#f4cb7244;text-shadow:0 0 30px #f4cb72}.eyebrow{font-size:10px;letter-spacing:2.5px;color:var(--gold);font-weight:800}.hero h1{font-size:clamp(27px,7vw,42px);line-height:1.08;max-width:450px;margin:11px 0}.hero p{color:#d0c4dc;max-width:390px;font-size:13px;line-height:1.55}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.search{display:flex;gap:9px;margin:17px 0}.search input,.field input,.field textarea{width:100%;min-width:0;padding:13px 14px;color:white;background:#ffffff0c;border:1px solid #ffffff25;border-radius:14px;outline:none}.search input:focus,.field input:focus{border-color:var(--purple)}
+h2{font-size:17px;margin:23px 0 12px}.muted{color:var(--muted);font-size:12px}.chips{display:flex;gap:8px;overflow:auto;padding:2px 0 8px;scrollbar-width:none}.chip{white-space:nowrap;border-radius:99px;padding:9px 14px;background:#ffffff0b;border:1px solid #ffffff20;color:#d9cce5;font-size:12px}.chip.active{background:#9b4bd855;border-color:#d4a0ff;color:white;box-shadow:0 0 17px #a855f755}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{position:relative;overflow:hidden;border-radius:19px;min-height:220px;cursor:pointer}.card img{display:block;width:100%;height:250px;object-fit:cover}.card:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(140deg,#fff2,transparent 28%,transparent 70%,#d8aaff12)}.caption{position:absolute;z-index:1;bottom:0;left:0;right:0;padding:28px 12px 12px;background:linear-gradient(transparent,#08050de8)}.caption b{font-size:12px}.caption small{display:block;color:#d6c9e3;font-size:10px;margin-top:3px}.badge{position:absolute;top:9px;left:9px;z-index:2;font-size:9px;letter-spacing:1px;padding:6px 9px;border-radius:99px;background:#120b20b8;border:1px solid #fff4;backdrop-filter:blur(12px)}
+.tabs{position:fixed;bottom:0;left:0;right:0;z-index:8;display:flex;justify-content:space-around;padding:10px 6px calc(10px + env(safe-area-inset-bottom));background:#100a1bdc;border-top:1px solid #ffffff20;backdrop-filter:blur(28px) saturate(180%)}.tabs button{border:0;background:none;color:#b6a9c4;font-size:10px;display:grid;justify-items:center;gap:4px}.tabs strong{font-size:19px;font-weight:500}.tabs button.active{color:var(--gold)}
+.modal{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:15px;background:#05030bdc;backdrop-filter:blur(15px)}.modal.show{display:flex}.sheet{width:min(540px,100%);max-height:91vh;overflow:auto;border-radius:24px;padding:18px}.sheet h3{margin:0}.sheethead{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.field{display:grid;gap:7px;margin:12px 0;color:#e4d9ef;font-size:12px}.field input[type=file]{padding:10px}.field select{padding:12px;border-radius:12px;background:#170f22;color:white;border:1px solid #ffffff25}.preview{width:100%;max-height:58vh;object-fit:contain;border-radius:15px;background:#05030a}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}.empty{grid-column:1/-1;text-align:center;padding:28px;border:1px dashed #ffffff38;border-radius:18px;color:var(--muted);font-size:13px}.profilebox{padding:18px;border-radius:20px;margin-top:16px}.avatar{width:58px;height:58px;border-radius:50%;border:1px solid #fff6;object-fit:cover;background:#4a2b62}.hide{display:none!important}.status{font-size:11px;color:var(--gold);min-height:17px;margin-top:8px}.small{font-size:10px;color:var(--muted);line-height:1.5}
+@media(min-width:680px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.card img{height:300px}}
+@media(prefers-reduced-motion:reduce){.glass:after,.logo:after{animation:none;opacity:0}.btn,.featuretile,.chip{transition:none}}
+
+/* NEBULA precision polish: one coherent light language, no frozen-looking transitions. */
+:root{scroll-behavior:smooth}
+body{background-attachment:fixed}
+header{box-shadow:0 8px 28px #0004}
+.brand{min-width:0}.brand b{font-size:15px;text-shadow:0 0 16px #c18aff55}
+.logo{border-radius:14px;box-shadow:inset 0 1px 2px #fff9,inset 0 -1px 2px #fff3,0 0 22px #a64de866}
+.hero{border-color:#e0b7ff55;background:linear-gradient(115deg,#ffffff1d,#ffffff08 42%,#b67bff13),linear-gradient(130deg,#32194a88,#100c1dcc 58%,#3b2a1555)}
+.hero:before{content:"";position:absolute;inset:1px;border-radius:inherit;border-top:1px solid #fff9;border-left:1px solid #fff4;pointer-events:none}
+.hero h1{letter-spacing:-1.2px;text-shadow:0 3px 24px #b66aff3a}
+.hero p{max-width:410px}
+h2{letter-spacing:.15px}
+.search input{min-height:48px;box-shadow:inset 0 1px 8px #0005,inset 0 1px #fff2}
+.search input::placeholder{color:#b9adc8a8}
+.chips{scroll-snap-type:x proximity}.chip{min-height:39px;scroll-snap-align:start}
+.card{border-color:#ffffff2b;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s}
+.card img{transition:transform .65s cubic-bezier(.2,.8,.2,1),filter .4s}
+.card:focus-within,.card:active{border-color:#d5a2ff99;box-shadow:inset 0 1px #fff8,0 18px 40px #0009,0 0 20px #a855f733}
+.caption{padding-top:42px}
+.badge{box-shadow:inset 0 1px #fff6,0 4px 14px #0005}
+.btn{min-height:43px;position:relative;overflow:hidden;transition:transform .22s ease,border-color .28s ease,box-shadow .28s ease,filter .28s ease}
+.btn:before{content:"";position:absolute;top:-80%;bottom:-80%;left:-65%;width:35%;transform:skewX(-25deg);background:linear-gradient(90deg,transparent,#ffffff55,transparent);animation:buttonGlint 6.5s ease-in-out infinite;pointer-events:none}
+@keyframes buttonGlint{0%,18%{left:-65%;opacity:0}28%{opacity:.8}52%,100%{left:150%;opacity:0}}
+.featuretile{position:relative;overflow:hidden;border-color:#ffffff2b;transition:transform .3s ease,border-color .3s,box-shadow .3s}
+.featuretile b{font-size:13px;letter-spacing:.1px}.featuretile small{line-height:1.45}
+.palette-dots button{cursor:pointer;transition:transform .22s,box-shadow .22s}
+.palette-dots button:active{transform:scale(.94)}
+.tabs{box-shadow:0 -8px 28px #0005}.tabs button{min-width:54px;min-height:45px;transition:color .25s,transform .25s}.tabs button.active{filter:drop-shadow(0 0 8px #f4cb7290)}
+.sheet{border:1px solid #ffffff35;box-shadow:inset 0 1px #fff6,0 25px 70px #000b}
+.profilebox{border:1px solid #ffffff35}
+/* Entrance motion is short and restrained; the glass reflection remains the main animation. */
+@keyframes riseIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.hero,.search,.featurebar,.row,.chips,.grid,.profilebox{animation:riseIn .55s cubic-bezier(.2,.75,.25,1) both}
+.search{animation-delay:.04s}.featurebar{animation-delay:.08s}.chips{animation-delay:.12s}.grid{animation-delay:.16s}
+.grid .card{animation:riseIn .45s cubic-bezier(.2,.75,.25,1) both}
+.grid .card:nth-child(2){animation-delay:.035s}.grid .card:nth-child(3){animation-delay:.07s}.grid .card:nth-child(4){animation-delay:.105s}.grid .card:nth-child(5){animation-delay:.14s}.grid .card:nth-child(6){animation-delay:.175s}
+@media(hover:hover) and (pointer:fine){.card:hover{transform:translateY(-4px);border-color:#d9aaff88;box-shadow:inset 0 1px #fff8,0 22px 45px #0009,0 0 22px #a855f733}.card:hover img{transform:scale(1.045);filter:saturate(1.18) brightness(1.05)}.featuretile:hover{transform:translateY(-3px);border-color:#d9aaff88;box-shadow:inset 0 1px #fff8,0 15px 35px #0007,0 0 20px #a855f733}.btn:hover{transform:translateY(-1px);border-color:#e1b9ff99;filter:brightness(1.08);box-shadow:inset 0 1px #fff8,0 0 20px #a855f744}.chip:hover{border-color:#d4a0ff88;color:#fff}}
+@media(max-width:380px){main{padding:13px}.hero{padding:19px}.featurebar{gap:8px}.featuretile{padding:11px}.card img{height:220px}.tabs button{min-width:46px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* NEBULA V6 — motion, alignment and indicator refinement */
+:root{
+  --ease-smooth:cubic-bezier(.22,.75,.25,1);
+}
+html{scroll-behavior:smooth}
+.glass{transform:translateZ(0);backface-visibility:hidden}
+.glass:after{
+  left:-58%;
+  width:30%;
+  opacity:0;
+  filter:blur(5px);
+  animation:glassSweepV6 7.2s var(--ease-smooth) infinite;
+}
+@keyframes glassSweepV6{
+  0%,12%{transform:translate3d(0,0,0) skewX(-22deg);opacity:0}
+  20%{opacity:.58}
+  48%{opacity:.32}
+  72%,100%{transform:translate3d(520%,0,0) skewX(-22deg);opacity:0}
+}
+.logo:after{animation:logoGlintV6 5.4s var(--ease-smooth) infinite}
+@keyframes logoGlintV6{
+  0%,20%{left:-75%;opacity:0}
+  32%{opacity:.85}
+  68%,100%{left:155%;opacity:0}
+}
+.btn:before{animation:buttonGlintV6 7.5s var(--ease-smooth) infinite}
+@keyframes buttonGlintV6{
+  0%,22%{left:-65%;opacity:0}
+  31%{opacity:.55}
+  55%,100%{left:155%;opacity:0}
+}
+.chips{
+  gap:9px;
+  padding:3px 2px 11px;
+  overscroll-behavior-x:contain;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  position:relative;
+  flex:0 0 auto;
+  min-height:40px;
+  padding:9px 16px;
+  border-color:#ffffff25;
+  transition:background .25s var(--ease-smooth),border-color .25s var(--ease-smooth),box-shadow .25s var(--ease-smooth),transform .25s var(--ease-smooth);
+}
+.chip.active{
+  background:linear-gradient(135deg,#a95be477,#6b3a9e55);
+  border-color:#e0baff;
+  box-shadow:inset 0 1px #fff8,0 0 0 1px #c68cff22,0 5px 18px #a855f744;
+}
+.chip.active:after{
+  content:"";
+  position:absolute;
+  left:25%;right:25%;bottom:-4px;height:2px;
+  border-radius:99px;
+  background:linear-gradient(90deg,transparent,#f4cb72,transparent);
+  box-shadow:0 0 9px #f4cb72aa;
+}
+.tabs{
+  justify-content:space-evenly;
+  gap:2px;
+  padding-left:max(8px,env(safe-area-inset-left));
+  padding-right:max(8px,env(safe-area-inset-right));
+}
+.tabs button{
+  position:relative;
+  flex:1 1 0;
+  min-width:0;
+  min-height:49px;
+  align-content:center;
+  justify-items:center;
+  line-height:1.15;
+  border-radius:13px;
+  -webkit-tap-highlight-color:transparent;
+}
+.tabs button strong{
+  display:block;
+  line-height:1;
+  font-size:20px;
+  transition:transform .25s var(--ease-smooth),filter .25s ease;
+}
+.tabs button.active{
+  color:#ffe2a0;
+  background:linear-gradient(180deg,#b77aff1c,transparent);
+  filter:none;
+}
+.tabs button.active:after{
+  content:"";
+  position:absolute;
+  bottom:-5px;
+  left:32%;right:32%;
+  height:2px;
+  border-radius:99px;
+  background:linear-gradient(90deg,transparent,#f4cb72,transparent);
+  box-shadow:0 0 10px #f4cb72aa;
+}
+.tabs button.active strong{
+  transform:translateY(-1px);
+  filter:drop-shadow(0 0 7px #f4cb72aa);
+}
+.card{isolation:isolate}
+.card img{transform:translateZ(0)}
+.card .caption .actions{position:relative;z-index:2}
+.card .caption .btn{min-height:34px;padding:8px 11px}
+.search{align-items:stretch}
+.search .btn{min-width:48px;display:grid;place-items:center;font-size:20px}
+.search input{height:48px}
+.row{min-height:28px}
+.featuretile{display:flex;flex-direction:column;justify-content:center;gap:3px}
+.modal{overscroll-behavior:contain}
+.sheet{overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#9b68c8 transparent}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
+  outline:2px solid #e4bdff;
+  outline-offset:3px;
+}
+@media(max-width:380px){
+  .tabs button{font-size:9px;min-width:0}
+  .tabs button strong{font-size:18px}
+  .chip{padding-inline:13px}
+}
+@media(prefers-reduced-motion:reduce){
+  .glass:after,.logo:after,.btn:before{animation:none!important}
+  .tabs button strong,.chip,.card,.card img{transition:none!important}
+}
+
+
+/* V7 fixes */
+.sheet.glass:before,.sheet.glass:after{display:none}
+.sheet{overflow-x:hidden;overflow-y:auto;max-height:88vh;max-height:88dvh;scrollbar-width:none;background-color:#140c20f2}
+.sheet::-webkit-scrollbar{display:none}
+.sheethead{gap:12px}.sheethead .btn{flex:0 0 44px}
+body.lock{overflow:hidden}
+.fav{position:absolute;top:8px;right:8px;z-index:3;width:38px;height:38px;border-radius:50%;border:1px solid #fff4;background:#120b20b8;color:#fff;font-size:18px}
+.fav.on{color:#f4cb72;border-color:#f4cb72}
+.toast{position:fixed;left:16px;right:16px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:30;padding:12px;border-radius:14px;background:#2a1840;border:1px solid #c68cff;color:#fff;font-size:12px;text-align:center}
+.toast:empty{display:none}
+
+/* V8: no flicker, 3D tabs */
+.glass:before,.glass:after,.logo:after,.btn:before{display:none!important;animation:none!important}
+.glass{backdrop-filter:none;-webkit-backdrop-filter:none;background-color:#160f22}
+body{background-attachment:scroll}
+html,body{overflow-x:hidden}
+main{padding-bottom:125px}
+.tabs{gap:6px;padding-top:12px;background:#100a1bf5}
+.tabs button{min-height:62px;font-size:11.5px;border-radius:17px;border:1px solid #ffffff2b;background:linear-gradient(180deg,#3b2a55,#211630);color:#d9cde8;box-shadow:inset 0 1px 0 #ffffff40,0 5px 0 #0b0612,0 9px 14px #0008;margin-bottom:5px;transition:transform .12s,box-shadow .12s}
+.tabs button strong{font-size:25px;text-shadow:0 2px 2px #000a}
+.tabs button.active{color:#ffe2a0;background:linear-gradient(180deg,#8a4fc4,#45256b);border-color:#e0baff}
+.tabs button:active{transform:translateY(4px);box-shadow:inset 0 1px 0 #ffffff30,0 1px 0 #0b0612}
+.tabs button.active:after{display:none}
+.tabs button.hide{display:none}
+.featuretile{min-height:72px;box-shadow:inset 0 1px 0 #ffffff40,0 5px 0 #0b0612,0 10px 16px #0008}
+.featuretile:active{transform:translateY(4px);box-shadow:0 1px 0 #0b0612}
+.toast{bottom:calc(108px + env(safe-area-inset-bottom))}
+@media(max-width:380px){.tabs{gap:4px}.tabs button{font-size:10px}.tabs button strong{font-size:22px}}
+
+/* V9: boxless 3D icons */
+.tabs button,.tabs button.active{background:none;border:0;box-shadow:none;min-height:60px}
+.tabs button:active{transform:translateY(2px) scale(.94);box-shadow:none}
+.i3d{width:34px;height:35px;overflow:visible;filter:drop-shadow(0 4px 3px #000a)}
+.tabs .i3d{transition:transform .2s}
+.tabs button.active .i3d{transform:translateY(-4px) scale(1.18);filter:drop-shadow(0 6px 5px #a855f7aa)}
+.fav,.fav.on{background:none;border:0;padding:0;width:46px;height:46px}
+.fav .i3d{width:36px;height:37px}
+.fav:not(.on) .i3d path:nth-child(2){fill:url(#gw);stroke:url(#gw)}
+.fav.pop .i3d{animation:pop .62s cubic-bezier(.2,.75,.25,1)}
+@keyframes pop{35%{transform:scale(1.22) rotate(-6deg)}68%{transform:scale(.96) rotate(2deg)}}
+.spark{position:fixed;z-index:40;pointer-events:none;width:18px;height:19px}
+.spark .i3d{width:18px;height:19px}
+
+/* V10 interaction refinement: soft save feedback, sculpted navigation and animated search lens */
+:root{--ease-soft:cubic-bezier(.22,.72,.25,1)}
+.fav{transition:transform .28s var(--ease-soft),filter .28s ease,color .28s ease}
+.fav:active{transform:scale(.91)}
+.fav.on{filter:drop-shadow(0 2px 8px #ff6b9b66)}
+.fav.pop .i3d{animation:softHeart .62s var(--ease-soft)}
+@keyframes softHeart{0%{transform:scale(1)}38%{transform:scale(1.24) rotate(-5deg)}72%{transform:scale(.96)}100%{transform:scale(1)}}
+.spark{width:11px;height:11px;opacity:.82;filter:drop-shadow(0 0 5px #f4b6db)}
+.spark .i3d{width:11px;height:11px}
+.tabs button{gap:6px;color:#a99ab9;transition:color .25s var(--ease-soft),transform .25s var(--ease-soft)}
+.tabs button strong{width:39px;height:38px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,#ffffff18,#ffffff05);border:1px solid #ffffff20;box-shadow:inset 0 1px 1px #ffffff35,inset 0 -3px 6px #0004,0 4px 10px #0005;transition:transform .28s var(--ease-soft),background .28s,border-color .28s,box-shadow .28s}
+.tabs button .i3d{width:28px;height:29px;filter:drop-shadow(0 2px 2px #0009)}
+.tabs button.active{color:#ffe4ad}
+.tabs button.active strong{background:linear-gradient(145deg,#a96be2,#563080);border-color:#e3c0ff;box-shadow:inset 0 1px 2px #fff9,0 5px 15px #9d53db55,0 0 0 3px #b65cff12;transform:translateY(-3px)}
+.tabs button:active strong{transform:translateY(1px) scale(.94)}
+.search{gap:10px}
+.search input{transition:border-color .3s,box-shadow .3s,background .3s}
+.search input:focus{background:#ffffff12;border-color:#d5a2ff;box-shadow:0 0 0 3px #b65cff20,inset 0 1px 8px #0005,0 0 18px #a855f733}
+.search-submit{width:52px;min-width:52px;padding:0;display:grid;place-items:center;border-color:#d7b2ff66;background:linear-gradient(145deg,#69418d,#29183e);box-shadow:inset 0 1px 2px #fff8,inset 0 -3px 5px #0006,0 5px 12px #0006;transition:transform .25s var(--ease-soft),box-shadow .25s}
+.search-submit:active{transform:translateY(2px) scale(.96)}
+.search-lens{width:32px;height:32px;overflow:visible;filter:drop-shadow(0 3px 3px #0009);animation:lensFloat 3.6s ease-in-out infinite}
+.search-submit:hover .search-lens{animation:lensTurn .55s var(--ease-soft)}
+@keyframes lensFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-2px) rotate(2deg)}}
+@keyframes lensTurn{to{transform:rotate(12deg) scale(1.05)}}
+@media(prefers-reduced-motion:reduce){.fav,.fav.pop .i3d,.tabs button,.tabs button strong,.search-lens{animation:none!important;transition:none!important}}
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="gp" cx=".35" cy=".25" r=".9"><stop offset="0" stop-color="#f0d4ff"/><stop offset=".5" stop-color="#a855f7"/><stop offset="1" stop-color="#4c1d80"/></radialGradient><radialGradient id="gr" cx=".35" cy=".25" r=".9"><stop offset="0" stop-color="#ffc2d4"/><stop offset=".5" stop-color="#ff3d72"/><stop offset="1" stop-color="#8f0f3d"/></radialGradient><radialGradient id="gg" cx=".35" cy=".25" r=".9"><stop offset="0" stop-color="#fff3c4"/><stop offset=".5" stop-color="#f4b942"/><stop offset="1" stop-color="#8a5a0a"/></radialGradient><radialGradient id="gw" cx=".35" cy=".25" r=".9"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#b9adc8"/><stop offset="1" stop-color="#5d5070"/></radialGradient></defs></svg><header><div class="brand"><div class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff5c8"/><stop offset=".42" stop-color="#d6a2ff"/><stop offset="1" stop-color="#8b42d4"/></linearGradient></defs><path d="M32 3 57 17v30L32 61 7 47V17Z" fill="none" stroke="url(#lg)" stroke-width="2.2"/><path d="M18 44V20l28 24V20" fill="none" stroke="url(#lg)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="m7 17 25 14 25-14M32 31v30" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1"/></svg></div><div><b id="brandName">NEBULA</b><small>WALLPAPER SOCIAL</small></div></div><button class="btn" onclick="showProfile()">☻ <span id="headerUser">Account</span></button></header>
+<main>
+<section class="hero glass"><div class="eyebrow">A LITTLE ART. A LOT OF PERSONALITY.</div><h1>Your screen.<br>Your universe.</h1><p>Explore original art, discover creators, and give your screen a signature look.</p><div class="actions"><button class="btn primary" onclick="showUpload('design')">＋ Share a design</button><button class="btn gold" onclick="showLogin()">Sign in</button></div></section>
+<div class="search"><input id="search" placeholder="Search wallpapers or creators…" oninput="render()"><button class="btn search-submit" onclick="render()" aria-label="Search"><svg class="search-lens" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lensMetal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".28" stop-color="#d9b8ff"/><stop offset=".62" stop-color="#9952d7"/><stop offset="1" stop-color="#49216f"/></linearGradient><linearGradient id="lensGlass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".85"/><stop offset=".45" stop-color="#cda5ff" stop-opacity=".3"/><stop offset="1" stop-color="#6b38a5" stop-opacity=".65"/></linearGradient></defs><circle cx="17" cy="16" r="10.5" fill="url(#lensGlass)" stroke="url(#lensMetal)" stroke-width="3.3"/><path d="m25 24 9 9" stroke="#4b2670" stroke-width="6" stroke-linecap="round"/><path d="m25 24 9 9" stroke="url(#lensMetal)" stroke-width="4" stroke-linecap="round"/><path d="M10 12q4-6 9-3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/></svg></button></div>
+<div class="featurebar">
+<button class="featuretile glass" onclick="dailyDrop()"><b>✧ Daily Drop</b><small>A fresh original wallpaper pick</small></button>
+<button class="featuretile glass" onclick="openColorLab()"><b>◈ Color Lab</b><small>Extract a palette from artwork</small></button>
+</div>
+<div class="row"><h2>Discover</h2><span class="muted" id="resultCount"></span></div><div class="chips" id="chips"></div>
+<div class="row"><h2 id="feedTitle">Community & featured</h2><span class="muted">LIVE FEED</span></div><div class="grid" id="grid"><div class="empty">Connect Firebase to load the wallpaper feed.</div></div>
+<section id="profileArea" class="profilebox glass hide"></section>
+</main>
+<nav class="tabs"><button class="active" onclick="switchTab('feed',this)"><strong data-icon="home"></strong>Discover</button><button onclick="switchTab('mine',this)"><strong data-icon="folder"></strong>My designs</button><button onclick="switchTab('saved',this)"><strong data-icon="heart"></strong>Saved</button><button onclick="showUpload('design')"><strong data-icon="plus"></strong>Post</button><button onclick="showProfile()"><strong data-icon="user"></strong>Profile</button><button id="adminTab" class="hide" onclick="showAdmin()"><strong data-icon="crown"></strong>Admin</button></nav>
+<div class="toast" id="toast" role="status"></div><div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="sheet glass" id="sheet"></div></div>
+<script type="module">
+let initializeApp,getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut,getFirestore,collection,addDoc,getDocs,doc,getDoc,deleteDoc,query,orderBy,serverTimestamp,setDoc,getStorage,ref,uploadBytes,getDownloadURL,deleteObject;
+
+// 1) Replace these values with your Firebase project's web-app config.
+const firebaseConfig = {
+  apiKey: "PASTE_API_KEY",
+  authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
+  projectId: "PASTE_PROJECT_ID",
+  storageBucket: "PASTE_PROJECT_ID.appspot.com",
+  messagingSenderId: "PASTE_SENDER_ID",
+  appId: "PASTE_APP_ID"
+};
+const configured=!Object.values(firebaseConfig).some(v=>v.startsWith("PASTE_"));
+let app,auth,db,storage,user=null,isAdmin=false,tab='feed',category='All',wallpapers=[],designs=[];
+const originalArt=[{"title":"Prism Eclipse","category":"Space","url":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5MDAiIGhlaWdodD0iMTYwMCIgdmlld0JveD0iMCAwIDkwMCAxNjAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImIiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzA4MGIyOCIvPjxzdG9wIG9mZnNldD0iLjU1IiBzdG9wLWNvbG9yPSIjNGQxZDc4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZjBhODVjIi8+PC9saW5lYXJHcmFkaWVudD48cmFkaWFsR3JhZGllbnQgaWQ9ImciPjxzdG9wIHN0b3AtY29sb3I9IiNmZmU1YjAiLz48c3RvcCBvZmZzZXQ9Ii40IiBzdG9wLWNvbG9yPSIjYjY1Y2ZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMjkxMDRkIi8+PC9yYWRpYWxHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjkwMCIgaGVpZ2h0PSIxNjAwIiBmaWxsPSJ1cmwoI2IpIi8+PGNpcmNsZSBjeD0iNDgwIiBjeT0iNTkwIiByPSIzMTAiIGZpbGw9InVybCgjZykiLz48Y2lyY2xlIGN4PSI0ODAiIGN5PSI1OTAiIHI9IjM1NSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZlNmJkIiBzdHJva2Utb3BhY2l0eT0iLjY1IiBzdHJva2Utd2lkdGg9IjMiLz48cGF0aCBkPSJNMCAxMTgwIFEyMjAgOTYwIDQ0MCAxMTkwIFQ5MDAgMTEwMCBWMTYwMCBIMFoiIGZpbGw9IiMwODBiMjAiLz48cGF0aCBkPSJNMCAxMzIwIFEyNTAgMTEzMCA0NjAgMTMyMCBUOTAwIDEyNTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q4YTVmZiIgc3Ryb2tlLW9wYWNpdHk9Ii43IiBzdHJva2Utd2lkdGg9IjUiLz48ZyBmaWxsPSIjZmZmIj48Y2lyY2xlIGN4PSIxMTAiIGN5PSIxODAiIHI9IjQiLz48Y2lyY2xlIGN4PSI3NDAiIGN5PSIyMzAiIHI9IjMiLz48Y2lyY2xlIGN4PSIxOTAiIGN5PSI3ODAiIHI9IjMiLz48Y2lyY2xlIGN4PSI3ODAiIGN5PSI5MDAiIHI9IjUiLz48L2c+PC9zdmc+","ownerName":"NEBULA Original","source":"original","id":"nebula-original-1"},{"title":"Aurora Cathedral","category":"Abstract","url":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5MDAiIGhlaWdodD0iMTYwMCIgdmlld0JveD0iMCAwIDkwMCAxNjAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImIiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzA4MGQyOCIvPjxzdG9wIG9mZnNldD0iLjU1IiBzdG9wLWNvbG9yPSIjMzExNDVkIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDkwODE3Ii8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9ImEiPjxzdG9wIHN0b3AtY29sb3I9IiM1MmU0ZDUiIHN0b3Atb3BhY2l0eT0iMCIvPjxzdG9wIG9mZnNldD0iLjUiIHN0b3AtY29sb3I9IiNhMzVjZmYiIHN0b3Atb3BhY2l0eT0iLjgiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZmNhNzUiIHN0b3Atb3BhY2l0eT0iMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI5MDAiIGhlaWdodD0iMTYwMCIgZmlsbD0idXJsKCNiKSIvPjxwYXRoIGQ9Ik0tODAgODAwIFExNTAgMTAwIDQwMCA2NTAgVDk4MCAzNTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNhKSIgc3Ryb2tlLXdpZHRoPSIxOTAiLz48cGF0aCBkPSJNLTEwMCA5NTAgUTE4MCAyNzAgNDMwIDc5MCBUMTAwMCA0ODAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzYzZThlMCIgc3Ryb2tlLW9wYWNpdHk9Ii4zNSIgc3Ryb2tlLXdpZHRoPSI1NSIvPjxwYXRoIGQ9Ik0wIDEyMDAgMjUwIDg3MCA0MjAgMTEzMCA2MTAgODIwIDkwMCAxMjAwVjE2MDBIMFoiIGZpbGw9IiMwOTA4MTciLz48cGF0aCBkPSJNMCAxMjcwIDI1MCA5NDAgNDIwIDExOTAgNjEwIDkwMCA5MDAgMTI3MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDVhMmZmIiBzdHJva2Utb3BhY2l0eT0iLjciIHN0cm9rZS13aWR0aD0iNCIvPjwvc3ZnPg==","ownerName":"NEBULA Original","source":"original","id":"nebula-original-2"},{"title":"Solar Bloom","category":"Nature","url":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5MDAiIGhlaWdodD0iMTYwMCIgdmlld0JveD0iMCAwIDkwMCAxNjAwIj48ZGVmcz48cmFkaWFsR3JhZGllbnQgaWQ9ImIiPjxzdG9wIHN0b3AtY29sb3I9IiNmZmRjOTEiLz48c3RvcCBvZmZzZXQ9Ii4zNSIgc3RvcC1jb2xvcj0iI2MzNWM4NyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzE3MGMzMSIvPjwvcmFkaWFsR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmZmRjOWEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM4YjM5YjgiIHN0b3Atb3BhY2l0eT0iLjEiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjE2MDAiIGZpbGw9InVybCgjYikiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0NTAgNjUwKSIgZmlsbD0idXJsKCNwKSIgc3Ryb2tlPSIjZmZlM2IzIiBzdHJva2Utb3BhY2l0eT0iLjUiIHN0cm9rZS13aWR0aD0iMyI+PGVsbGlwc2Ugcng9IjEwMCIgcnk9IjM0MCIgdHJhbnNmb3JtPSJyb3RhdGUoMCkiLz48ZWxsaXBzZSByeD0iMTAwIiByeT0iMzQwIiB0cmFuc2Zvcm09InJvdGF0ZSgzMCkiLz48ZWxsaXBzZSByeD0iMTAwIiByeT0iMzQwIiB0cmFuc2Zvcm09InJvdGF0ZSg2MCkiLz48ZWxsaXBzZSByeD0iMTAwIiByeT0iMzQwIiB0cmFuc2Zvcm09InJvdGF0ZSg5MCkiLz48ZWxsaXBzZSByeD0iMTAwIiByeT0iMzQwIiB0cmFuc2Zvcm09InJvdGF0ZSgxMjApIi8+PGVsbGlwc2Ugcng9IjEwMCIgcnk9IjM0MCIgdHJhbnNmb3JtPSJyb3RhdGUoMTUwKSIvPjwvZz48Y2lyY2xlIGN4PSI0NTAiIGN5PSI2NTAiIHI9IjExNSIgZmlsbD0iI2ZmZTliOCIvPjxwYXRoIGQ9Ik0wIDEyNTAgUTI1MCAxMDUwIDQ1MCAxMjQwIFQ5MDAgMTIwMFYxNjAwSDBaIiBmaWxsPSIjMGIwOTIwIi8+PHBhdGggZD0iTTAgMTMyMFEzMDAgMTE3MCA5MDAgMTMyMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTlhNWQyIiBzdHJva2Utd2lkdGg9IjUiLz48L3N2Zz4=","ownerName":"NEBULA Original","source":"original","id":"nebula-original-3"},{"title":"Obsidian Drift","category":"Abstract","url":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5MDAiIGhlaWdodD0iMTYwMCIgdmlld0JveD0iMCAwIDkwMCAxNjAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImIiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzA3MDcxMCIvPjxzdG9wIG9mZnNldD0iLjUiIHN0b3AtY29sb3I9IiMyMTEzMzMiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwOTBiMWQiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ibSI+PHN0b3Agc3RvcC1jb2xvcj0iI2YzY2Y4MyIvPjxzdG9wIG9mZnNldD0iLjM1IiBzdG9wLWNvbG9yPSIjYWQ2MmU4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjM2RlMGRiIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjkwMCIgaGVpZ2h0PSIxNjAwIiBmaWxsPSJ1cmwoI2IpIi8+PHBhdGggZD0iTS0xMDAgNTAwIFExODAgMjUwIDM4MCA0ODAgVDEwMDAgMjUwIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjbSkiIHN0cm9rZS13aWR0aD0iMzgiIG9wYWNpdHk9Ii44Ii8+PHBhdGggZD0iTS0xMjAgODUwIFEyMDAgNTMwIDQ4MCA4MTAgVDEwMDAgNTcwIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjbSkiIHN0cm9rZS13aWR0aD0iMTIiIG9wYWNpdHk9Ii43NSIvPjxwYXRoIGQ9Ik0tODAgMTA1MCBRMjIwIDc2MCA1MjAgMTAxMCBUMTAwMCA4MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q1YTFmZiIgc3Ryb2tlLXdpZHRoPSI0IiBvcGFjaXR5PSIuOCIvPjxnIGZpbGw9IiNmZmYiPjxjaXJjbGUgY3g9IjE2MCIgY3k9IjMwMCIgcj0iNCIvPjxjaXJjbGUgY3g9IjcyMCIgY3k9IjQxMCIgcj0iNSIvPjxjaXJjbGUgY3g9IjM2MCIgY3k9IjExNjAiIHI9IjMiLz48Y2lyY2xlIGN4PSI3OTAiIGN5PSIxMzUwIiByPSI0Ii8+PC9nPjxwYXRoIGQ9Ik0wIDE0MDBMMzAwIDEyMDAgNTAwIDE0MzAgNzIwIDEyMzAgOTAwIDE0MDBWMTYwMEgwWiIgZmlsbD0iIzA3MDcxMCIvPjwvc3ZnPg==","ownerName":"NEBULA Original","source":"original","id":"nebula-original-4"}];
+const categories=['All','Anime','Marvel','Cars','Gaming','Nature','Space','Abstract','Other'];
+const $=id=>document.getElementById(id);
+function modal(content){const open=$('modal').classList.contains('show');$('sheet').innerHTML=content;$('sheet').scrollTop=0;$('modal').classList.add('show');document.body.classList.add('lock');if(!open)try{history.pushState({m:1},'')}catch(e){}}
+window.closeModal=()=>{$('modal').classList.remove('show');document.body.classList.remove('lock');if(history.state?.m)history.back()};
+function note(id,msg){if($(id))$(id).textContent=msg}
+function escapeHTML(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+window.showLogin=()=>modal(`<div class="sheethead"><h3>Sign in to NEBULA</h3><button class="btn" onclick="closeModal()">✕</button></div><p class="muted">Use your Google account to create a profile, save wallpapers and share your own designs.</p><button class="btn primary" style="width:100%" onclick="googleLogin()">Continue with Google</button><div class="status" id="loginStatus"></div><p class="small">Google sign-in only. No password is stored by this app.</p>`);
+window.googleLogin=async()=>{if(!configured){note('loginStatus','Google sign-in abhi connect nahi hua hai. Baaki app bina sign-in ke chalta hai.');return}try{await signInWithPopup(auth,new GoogleAuthProvider());closeModal()}catch(e){note('loginStatus',e.message)}};
+window.switchTab=(t,el)=>{tab=t;document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));el.classList.add('active');$('profileArea').classList.add('hide');render()};
+window.showProfile=()=>{if(!user){showLogin();return}$('profileArea').classList.remove('hide');$('profileArea').innerHTML=`<div class="row"><div style="display:flex;gap:12px;align-items:center"><img class="avatar" src="${escapeHTML(user.photoURL||'')}" onerror="this.style.visibility='hidden'"><div><b>${escapeHTML(user.displayName||'NEBULA user')}</b><div class="small">${escapeHTML(user.email||'')}</div><div class="status">${isAdmin?'ADMIN ACCOUNT':'COMMUNITY MEMBER'}</div></div></div><button class="btn" onclick="logout()">Sign out</button></div>`;$('profileArea').scrollIntoView({behavior:'smooth'})};
+window.logout=async()=>{await signOut(auth);$('profileArea').classList.add('hide')};
+window.showUpload=(kind)=>{if(!user){showLogin();return}if(kind==='official'&&!isAdmin){alert('Only the administrator can publish official wallpapers.');return}modal(`<div class="sheethead"><h3>${kind==='official'?'Publish official wallpaper':'Share your design'}</h3><button class="btn" onclick="closeModal()">✕</button></div><label class="field">Wallpaper title<input id="upTitle" maxlength="70" placeholder="Give your design a name"></label><label class="field">Category<select id="upCat">${categories.filter(x=>x!=='All').map(x=>`<option>${x}</option>`).join('')}</select></label><label class="field">Choose image<input id="upFile" type="file" accept="image/*"></label><button class="btn primary" onclick="uploadPost('${kind}')">Upload & publish</button><div class="status" id="uploadStatus"></div><p class="small">Please upload artwork you created or have permission to share. Large images may take longer.</p>`)};
+window.uploadPost=async(kind)=>{let f=$('upFile').files[0],title=$('upTitle').value.trim(),cat=$('upCat').value;if(!f||!title){note('uploadStatus','Add a title and choose an image.');return}if(f.size>12*1024*1024){note('uploadStatus','Please choose an image under 12 MB.');return}note('uploadStatus','Uploading…');try{let path=`${kind==='official'?'official':'designs'}/${user.uid}/${Date.now()}_${f.name.replace(/[^a-zA-Z0-9._-]/g,'_')}`,r=ref(storage,path);await uploadBytes(r,f);let url=await getDownloadURL(r);await addDoc(collection(db,kind==='official'?'wallpapers':'designs'),{title,category:cat,url,storagePath:path,ownerUid:user.uid,ownerName:user.displayName||'Creator',ownerPhoto:user.photoURL||'',createdAt:serverTimestamp()});closeModal();await loadFeed()}catch(e){note('uploadStatus',e.message)}};
+window.showAdmin=()=>{if(!isAdmin)return;modal(`<div class="sheethead"><h3>Administrator studio</h3><button class="btn" onclick="closeModal()">✕</button></div><p class="muted">Only your verified admin account can publish official wallpapers and change app-wide settings.</p><button class="btn primary" onclick="showUpload('official')">＋ Add official wallpaper</button><label class="field">App display name<input id="appTitle" placeholder="NEBULA"></label><button class="btn gold" onclick="saveAppTitle()">Save app name</button><div class="status" id="adminStatus"></div><p class="small">To grant another administrator, add their UID in the admins collection using the Firebase Console. Never allow users to edit admin roles from this app.</p>`)};
+window.saveAppTitle=async()=>{let n=$('appTitle').value.trim();if(!n)return;try{await setDoc(doc(db,'settings','app'),{name:n},{merge:true});$('brandName').textContent=n;note('adminStatus','Saved for all users.')}catch(e){note('adminStatus',e.message)}};
+function renderChips(){const left=$('chips').scrollLeft;$('chips').innerHTML=categories.map(c=>`<button class="chip ${category===c?'active':''}" data-cat="${c}">${c}</button>`).join('');$('chips').querySelectorAll('button').forEach(b=>b.onclick=()=>{category=b.dataset.cat;render()});$('chips').scrollLeft=left}
+function render(){renderChips();let q=$('search').value.toLowerCase();let every=[...originalArt,...wallpapers,...designs];let all=tab==='mine'?designs.filter(x=>x.ownerUid===user?.uid):tab==='saved'?every.filter(x=>favs.includes(x.id)):every;let list=all.filter(x=>(category==='All'||x.category===category)&&(`${x.title} ${x.category} ${x.ownerName||''}`).toLowerCase().includes(q));$('feedTitle').textContent=tab==='mine'?'My shared designs':tab==='saved'?'Saved wallpapers':'Community & featured';$('resultCount').textContent=list.length+' WALLPAPERS';$('grid').innerHTML=list.length?list.map(x=>`<article class="card glass" data-id="${escapeHTML(x.id)}"><button class="fav ${favs.includes(x.id)?'on':''}" data-fav="${escapeHTML(x.id)}" aria-label="Save" aria-pressed="${favs.includes(x.id)}">${icon('heart')}</button><span class="badge">${x.source==='official'?'OFFICIAL':x.source==='original'?'NEBULA ORIGINAL':'CREATOR'}</span><img src="${escapeHTML(x.url)}" alt="${escapeHTML(x.title)}" loading="lazy"><div class="caption"><b>${escapeHTML(x.title)}</b><small>${escapeHTML(x.category)} · ${escapeHTML(x.ownerName||'NEBULA')}</small><div class="actions"><button class="btn" style="font-size:11px">Preview</button>${user&&(isAdmin||x.ownerUid===user.uid)?`<button class="btn" data-delete="${x.id}" data-source="${x.source}" style="font-size:11px">Delete</button>`:''}</div></div></article>`).join(''):`<div class="empty">${tab==='saved'?'Abhi kuch save nahi hai. Kisi wallpaper par ♡ dabao.':'Koi wallpaper nahi mila. Doosra search ya category try karo.'}</div>`;$('grid').querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>removePost(b.dataset.source,b.dataset.delete))}
+async function removePost(source,id){if(!confirm('Delete this wallpaper?'))return;try{let list=source==='official'?'wallpapers':'designs',x=(source==='official'?wallpapers:designs).find(v=>v.id===id);await deleteDoc(doc(db,list,id));if(x?.storagePath)await deleteObject(ref(storage,x.storagePath)).catch(()=>{});await loadFeed()}catch(e){alert(e.message)}}
+async function loadFeed(){if(!configured||!db){$('grid').innerHTML='<div class="empty">Firebase is not configured yet. Open README_SETUP.txt to connect Google login, uploads and shared feed.</div>';return}try{let [w,d]=await Promise.all([getDocs(query(collection(db,'wallpapers'),orderBy('createdAt','desc'))),getDocs(query(collection(db,'designs'),orderBy('createdAt','desc')))]);wallpapers=w.docs.map(s=>({id:s.id,...s.data(),source:'official'}));designs=d.docs.map(s=>({id:s.id,...s.data(),source:'design'}));render()}catch(e){$('grid').innerHTML=`<div class="empty">${escapeHTML(e.message)}<br>Check Firestore rules and indexes.</div>`}}
+
+window.dailyDrop=()=>{let art=originalArt[Math.floor(Date.now()/86400000)%originalArt.length];modal(`<div class="sheethead"><h3>✧ Daily Drop</h3><button class="btn" onclick="closeModal()">✕</button></div><img class="preview" src="${art.url}"><h3 style="margin-top:12px">${art.title}</h3><p class="muted">An original NEBULA artwork, created for this app.</p><div class="actions"><a class="btn primary" download="${art.title.replaceAll(' ','_')}.svg" href="${art.url}">Download artwork</a><button class="btn" onclick="openColorLab('${art.id}')">Explore palette</button></div>`)}
+window.openColorLab=async(id)=>{let art=originalArt.find(x=>x.id===id)||originalArt[0];modal(`<div class="sheethead"><h3>◈ Color Lab</h3><button class="btn" onclick="closeModal()">✕</button></div><p class="muted">Palette inspired by ${art.title}. Tap a swatch to copy its HEX code.</p><div class="palette-dots" id="swatches"><button style="background:#170c31" data-hex="#170c31"></button><button style="background:#7835a8" data-hex="#7835a8"></button><button style="background:#b65cff" data-hex="#b65cff"></button><button style="background:#e8b96a" data-hex="#e8b96a"></button><button style="background:#f8e5c2" data-hex="#f8e5c2"></button></div><img class="preview" style="max-height:34vh" src="${art.url}"><div class="status" id="copyStatus">Tap a colour to copy its HEX code.</div>`);document.querySelectorAll('#swatches button').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.hex);note('copyStatus',b.dataset.hex+' copied')}catch(e){note('copyStatus',b.dataset.hex)}})}
+async function init(){render();if(!configured)return;try{const B='https://www.gstatic.com/firebasejs/10.12.2/firebase-';const m=await Promise.all(['app','auth','firestore','storage'].map(n=>import(B+n+'.js')));({initializeApp,getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut,getFirestore,collection,addDoc,getDocs,doc,getDoc,deleteDoc,query,orderBy,serverTimestamp,setDoc,getStorage,ref,uploadBytes,getDownloadURL,deleteObject}=Object.assign({},...m));app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);storage=getStorage(app);onAuthStateChanged(auth,async u=>{user=u;isAdmin=false;if(u){let a=await getDoc(doc(db,'admins',u.uid));isAdmin=a.exists();$('headerUser').textContent=u.displayName?.split(' ')[0]||'Profile';$('adminTab').classList.toggle('hide',!isAdmin);let s=await getDoc(doc(db,'settings','app'));if(s.exists()&&s.data().name)$('brandName').textContent=s.data().name}else{$('headerUser').textContent='Account';$('adminTab').classList.add('hide')}await loadFeed()})}catch(e){$('grid').innerHTML=`<div class="empty">Firebase setup error: ${escapeHTML(e.message)}</div>`}}
+const ICONS={home:['p','M3 11 12 3l9 8-2 1v9h-5v-6h-4v6H5v-9z'],folder:['g','M3 5h7l2 3h9v12H3z'],heart:['r','M12 21C5 16 2 12.500 2 8.500 2 5.500 4.300 3 7.300 3c2 0 3.700 1.100 4.700 2.800C13 4.100 14.700 3 16.700 3 19.700 3 22 5.500 22 8.500c0 4-3 7.500-10 12.500z'],plus:['p','M9 3h6v6h6v6h-6v6H9v-6H3V9h6z'],user:['g','M12 2a5 5 0 110 10 5 5 0 010-10zM3 22c0-5 4-8 9-8s9 3 9 8z'],crown:['g','M3 7l5 4 4-7 4 7 5-4-2 13H5z']};
+function icon(n){const [g,d]=ICONS[n];return `<svg class="i3d" viewBox="0 0 24 25" aria-hidden="true"><path d="${d}" transform="translate(0 1.8)" fill="#1b0b2e"/><path d="${d}" fill="url(#g${g})" stroke="url(#g${g})" stroke-width=".8" stroke-linejoin="round"/><ellipse cx="8.5" cy="${n==='plus'?10.5:n==='user'?4.8:n==='crown'?14:n==='home'?9:8}" rx="2.4" ry="1.1" transform="rotate(-25 8.5 8)" fill="#fff" opacity=".55"/></svg>`}
+let favs=[];try{favs=JSON.parse(localStorage.getItem('nebulaFavs'))||[]}catch(e){}
+let toastTimer;
+function toast(m){$('toast').textContent=m;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').textContent='',2800)}
+const find=id=>[...originalArt,...wallpapers,...designs].find(x=>x.id===id);
+function toggleFav(id){favs=favs.includes(id)?favs.filter(v=>v!==id):[...favs,id];try{localStorage.setItem('nebulaFavs',JSON.stringify(favs))}catch(e){}const on=favs.includes(id);document.querySelectorAll('[data-fav]').forEach(b=>{if(b.dataset.fav!==id)return;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);if(on){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');burst(b)}else if(tab==='saved'){b.closest('.card').remove();const n=$('grid').querySelectorAll('.card').length;$('resultCount').textContent=n+' WALLPAPERS';if(!n)render()}});toast(on?'Saved mein add ho gaya':'Saved se hata diya')}
+function burst(b){const r=b.getBoundingClientRect();for(let i=0;i<8;i++){const p=document.createElement('i');p.className='spark';p.innerHTML=icon('heart');p.style.left=r.left+r.width/2-9+'px';p.style.top=r.top+r.height/2-9+'px';document.body.appendChild(p);const a=i/8*6.283,d=24+(i%2)*10;p.animate([{transform:'translate(0,0) scale(.3)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) scale(${i%2?1:.65})`,opacity:0}],{duration:560,easing:'cubic-bezier(.22,.7,.25,1)'}).onfinish=()=>p.remove()}}
+function preview(id){const x=find(id);if(!x)return;modal(`<div class="sheethead"><h3>${escapeHTML(x.title)}</h3><button class="btn" onclick="closeModal()">✕</button></div><img class="preview" src="${escapeHTML(x.url)}" alt=""><p class="muted">${escapeHTML(x.category)} · ${escapeHTML(x.ownerName||'NEBULA')}</p><div class="actions"><button class="btn primary" id="dl">Download PNG</button><button class="btn" id="sh">Share</button></div>`);$('dl').onclick=()=>savePNG(x);$('sh').onclick=()=>shareArt(x)}
+function toBlob(x){return new Promise((ok,no)=>{const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{try{const c=document.createElement('canvas'),W=1080,H=2400;c.width=W;c.height=H;const w=im.naturalWidth||W,h=im.naturalHeight||H,k=Math.max(W/w,H/h);c.getContext('2d').drawImage(im,(W-w*k)/2,(H-h*k)/2,w*k,h*k);c.toBlob(b=>b?ok(b):no(),'image/png')}catch(e){no(e)}};im.onerror=no;let u=x.url;if(u.startsWith('data:image/svg+xml;base64,')){const d=new DOMParser().parseFromString(new TextDecoder().decode(Uint8Array.from(atob(u.split(',')[1]),c=>c.charCodeAt(0))),'image/svg+xml').documentElement;const v=(d.getAttribute('viewBox')||'0 0 1080 2400').split(/[ ,]+/);d.setAttribute('width',v[2]);d.setAttribute('height',v[3]);u='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(d))}im.src=u})}
+async function savePNG(x){try{const u=URL.createObjectURL(await toBlob(x)),a=document.createElement('a');a.href=u;a.download=x.title.replace(/\s+/g,'_')+'.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);toast('Download shuru. Gallery se wallpaper set karo.')}catch(e){toast('Download nahi ho paya. Image ko long-press karke save karo.')}}
+async function shareArt(x){try{const f=new File([await toBlob(x)],'nebula.png',{type:'image/png'});if(navigator.canShare?.({files:[f]}))await navigator.share({files:[f],title:x.title});else toast('Is browser mein share nahi chalta. Download karke bhejo.')}catch(e){if(e?.name!=='AbortError')toast('Share nahi ho paya.')}}
+$('grid').addEventListener('click',e=>{const f=e.target.closest('[data-fav]');if(f){toggleFav(f.dataset.fav);return}if(e.target.closest('[data-delete]'))return;const c=e.target.closest('[data-id]');if(c)preview(c.dataset.id)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+window.addEventListener('popstate',()=>{$('modal').classList.remove('show');document.body.classList.remove('lock')});
+window.render=render;
+document.querySelectorAll('[data-icon]').forEach(e=>e.innerHTML=icon(e.dataset.icon));
+init();
+</script>
+</body></html>
