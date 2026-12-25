@@ -15,7 +15,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
-      - run: mkdir -p android/app/src/main/assets && cp index.html android/app/src/main/assets/
+      - run: mkdir -p android/app/src/main/assets && cp index.html doom.mp4 android/app/src/main/assets/
       - run: gradle -p android assembleDebug
       - uses: actions/upload-artifact@v4
         with:

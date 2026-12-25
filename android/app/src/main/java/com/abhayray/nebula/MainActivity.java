@@ -45,6 +45,17 @@ public class MainActivity extends Activity {
             runOnUiThread(() -> Toast.makeText(this, m, Toast.LENGTH_SHORT).show());
         }).start();
     }
+    @JavascriptInterface public void setLive() {
+        runOnUiThread(() -> {
+            try {
+                Intent i = new Intent(WallpaperManager.ACTION_CHANGE_LIVE_WALLPAPER);
+                i.putExtra(WallpaperManager.EXTRA_LIVE_WALLPAPER_COMPONENT, new android.content.ComponentName(this, LiveWallpaper.class));
+                startActivity(i);
+            } catch (Exception e) {
+                Toast.makeText(this, "Live wallpaper is not supported", Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
     @Override public void onBackPressed() {
         if (web.canGoBack()) web.goBack(); else super.onBackPressed();
     }
